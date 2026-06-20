@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bolmity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Rajdhani:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:    #040B18;
+      --bg2:   #060C18;
+      --cyan:  #00D4FF;
+      --purp:  #B56AFF;
+      --tcyan: #00CFFF;
+      --tpurp: #AA66DD;
+      --text:  #C8D8E8;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Rajdhani', 'Trebuchet MS', Arial, sans-serif;
+      font-weight: 300;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      gap: 0;
+    }
+
+    .logo {
+      width: min(240px, 60vw);
+      height: auto;
+      filter: drop-shadow(0 0 18px rgba(0, 212, 255, 0.25)) drop-shadow(0 0 40px rgba(181, 106, 255, 0.15));
+    }
+
+    .name {
+      font-family: 'Orbitron', 'Arial Black', Impact, sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      letter-spacing: 0.2em;
+      color: var(--tcyan);
+      text-shadow: 0 0 30px rgba(0, 207, 255, 0.6), 0 0 60px rgba(0, 207, 255, 0.3);
+      margin-top: 1.5rem;
+    }
+
+    .subtitle {
+      font-size: clamp(0.65rem, 2vw, 0.8rem);
+      letter-spacing: 0.45em;
+      color: var(--tpurp);
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      opacity: 0.88;
+    }
+
+    .subtitle::before,
+    .subtitle::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 1px;
+      background: var(--tpurp);
+      opacity: 0.75;
+    }
+
+    .divider {
+      width: min(480px, 90vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      margin: 3rem 0;
+      opacity: 0.2;
+    }
+
+    .bio {
+      max-width: 520px;
+      text-align: center;
+      line-height: 1.85;
+      font-size: clamp(1rem, 2.5vw, 1.1rem);
+      color: var(--text);
+    }
+
+    .bio p + p {
+      margin-top: 1.2rem;
+    }
+
+    .bio em {
+      color: var(--tcyan);
+      font-style: normal;
+    }
+
+    .bio strong {
+      color: var(--tpurp);
+      font-weight: 400;
+    }
+
+    .divider-thin {
+      width: min(320px, 80vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--purp), transparent);
+      margin: 3rem 0;
+      opacity: 0.15;
+    }
+
+    .links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .links a {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      color: var(--tcyan);
+      text-decoration: none;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .links a:hover {
+      opacity: 1;
+    }
+
+    .projects-section {
+      margin-top: 3rem;
+      width: min(560px, 92vw);
+    }
+
+    .projects-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.4em;
+      color: var(--tpurp);
+      text-transform: uppercase;
+      text-align: center;
+      opacity: 0.7;
+      margin-bottom: 1.4rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 540px) {
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+
+    .project-card {
+      display: block;
+      background: #060C18;
+      border: 1px solid rgba(0, 212, 255, 0.12);
+      border-radius: 10px;
+      padding: 1.2rem 1.4rem;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(0, 212, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .project-card .proj-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: var(--tcyan);
+      margin-bottom: 0.4rem;
+    }
+
+    .project-card .proj-desc {
+      font-size: 0.88rem;
+      color: var(--text);
+      opacity: 0.7;
+      line-height: 1.5;
+    }
+
+    .project-card .proj-tag {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--tpurp);
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <img class="logo" src="logo.svg" alt="Bolmity logo">
+
+  <div class="name">BOLMITY</div>
+  <div class="subtitle">Infrastructure · Automation · Continuity</div>
+
+  <div class="divider"></div>
+
+  <div class="bio">
+    <p>
+      Bolmity develops <em>infrastructure tooling</em>,<br>
+      automation systems, and productivity software.
+    </p>
+    <p>
+      Foundational work — <strong>precise, persistent, built to last.</strong>
+    </p>
+    <p>
+      We operate at the intersection of developer tooling<br>
+      and human productivity, quietly building<br>
+      what others depend on.
+    </p>
+  </div>
+
+  <div class="divider-thin"></div>
+
+  <div class="links">
+    <a href="https://github.com/Bolmity" target="_blank" rel="noopener">GitHub</a>
+  </div>
+
+  <div class="projects-section">
+    <div class="projects-label">What We Build</div>
+    <div class="projects-grid">
+      <a class="project-card" href="https://github.com/Bolmity/proton-cli" target="_blank" rel="noopener">
+        <div class="proj-title">proton-cli</div>
+        <div class="proj-desc">CLI for the Proton ecosystem. Mail, Drive, Calendar, Contacts and Pass — from the terminal.</div>
+        <span class="proj-tag">Go · Open source</span>
+      </a>
+      <a class="project-card" href="https://minnesmastaren.bolmity.workers.dev" target="_blank" rel="noopener">
+        <div class="proj-title">Minnesmästaren</div>
+        <div class="proj-desc">Memory training built on cognitive science. Palace, mnemonics, chunking.</div>
+        <span class="proj-tag">Live app</span>
+      </a>
+      <a class="project-card" href="https://oracle.bolmity.workers.dev" target="_blank" rel="noopener">
+        <div class="proj-title">Oracle</div>
+        <div class="proj-desc">One question per day. Designed to make you stop and think.</div>
+        <span class="proj-tag">Daily · Free</span>
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>
